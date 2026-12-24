@@ -765,10 +765,58 @@
       .wrap { width: min(100%, 80rem); }
     }
 
+    /* 去程備案：「搭巴士到飯店大概要多久？」三個估算左右並排 */
+    @media (min-width: 1100px) {
+      #gpanel-alt > h3 + p.lead + ul.notes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px 28px;
+      }
+    }
+
     @media print {
       main { display: block; }
       .opt-grid, .opt { display: contents; }
       nav.days { position: static; }
+    }
+
+    /* ===== 電腦版：相關內容左右並排，減少留白（僅 ≥1100px） ===== */
+    .desk-pair, .desk-sec { display: contents; }
+
+    @media (min-width: 1100px) {
+      /* 切換鈕、提示框、段落用滿卡片寬度 */
+      .guide-switch { max-width: none; }
+      .guide .lead, .guide p, .callout { max-width: none; }
+
+      .desk-pair {
+        display: grid;
+        gap: 0 32px;
+        align-items: start;
+      }
+      .desk-sec { display: block; min-width: 0; }
+      .desk-sec > h3:first-child { margin-top: 22px; }
+
+      /* 班次時刻表｜單程票價 */
+      .desk-timefare { grid-template-columns: minmax(0, 1fr) minmax(26rem, 29rem); }
+      .desk-timefare table.tt { min-width: 0; }
+      .desk-timefare table.tt th, .desk-timefare table.tt td { padding-left: 5px; padding-right: 5px; }
+
+      /* 路線顏色＋人形町出口｜現場動線與月台 */
+      .desk-colorsteps { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+      .desk-colorsteps .colors { grid-template-columns: 1fr; }
+      .desk-steps { grid-column: 2; grid-row: 1 / span 2; }
+      .desk-exit { grid-column: 1; }
+
+      /* 巴士照片指引｜現場購買 Skyliner */
+      .desk-busphotos .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .desk-busphoto { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+
+      /* 每日行程卡片等高，較短的一天不再旁邊留空 */
+      main { align-items: stretch; }
+
+      /* 回程備案也留在 Day 5 旁邊，選項改為直向排列 */
+      main > #ret-guide:has(#rpanel-alt:not([hidden])) { grid-column: auto; }
+      #ret-guide .opt-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -814,6 +862,8 @@
           <span class="node" style="border-color:#e85298;color:#ffb3d4;">都營淺草線 人形町 A-14</span>
         </div>
 
+        <div class="desk-pair desk-timefare">
+        <div class="desk-sec">
         <h3>12/28 下午的 Access 特急班次（平日時刻表）</h3>
         <div class="callout warn">
           <strong>重要：</strong>平日下午 13:12、13:52、14:32 這三班 Access 特急雖然行先寫「羽田空港」，但在都營淺草線內會以<strong>「エアポート快特」</strong>行駛，<strong>不停人形町</strong>（京成高砂站時刻表標示為「アクセス特急:都営浅草線内通過」）。換乘資訊顯示需在<strong>青砥</strong>下車，改搭青砥始發、會停人形町的列車。<br>
@@ -880,6 +930,8 @@
           <li><strong>12/28（週一）適用平日時刻表。</strong>京成公布 2026/12/30（三）–2027/1/3（日）改採土曜・休日時刻表，12/28、12/29 不在其內。仍以當日京成官網公告為準。</li>
         </ul>
 
+        </div>
+        <div class="desk-sec">
         <h3>單程票價（空港第2ビル → 人形町）</h3>
         <div class="tbl-wrap">
           <table class="tt" style="min-width:0;">
@@ -900,6 +952,10 @@
         </div>
         <p class="muted">兩個來源金額不同（京成官網頁面可能尚未更新），請以現場售票機或 IC 卡實際扣款金額為準。Access 特急不用特急券。</p>
 
+        </div>
+        </div>
+        <div class="desk-pair desk-colorsteps">
+        <div class="desk-sec">
         <h3>路線顏色：認明橘色</h3>
         <div class="colors">
           <div class="color-card"><span class="swatch" style="background:#ff8620;"></span><div><b>橘色・成田スカイアクセス線</b><span class="sub">Access 特急走這條，往都心方向在 <strong>1 號月台</strong>。這次要搭的就是這個。</span></div></div>
@@ -907,6 +963,8 @@
         </div>
         <p class="muted">色碼參考：成田スカイアクセス線（Access 特急）#ff8620、都營淺草線（淺草線ローズ）#e85298。</p>
 
+        </div>
+        <div class="desk-sec desk-steps">
         <h3>現場動線與月台</h3>
         <ol class="steps">
           <li>第二航廈<strong>國際線抵達</strong>後，依「案内サイン」指引下到 <strong>B1F</strong>（成田機場官方動線：抵達大廳 → B1F → 直走 → 各鐵路公司改札口）。</li>
@@ -918,6 +976,8 @@
         </ol>
         <p class="muted">月台配置：1 號月台＝成田スカイアクセス線上り、3 號月台＝京成本線上り；2020/2/16 起出站時不需通過中間改札。Access 特急由 1 號月台發車。</p>
 
+        </div>
+        <div class="desk-sec desk-exit">
         <h3>人形町站下車與電梯出口</h3>
         <ul class="notes">
           <li>人形町是都營淺草線 <strong>A-14</strong>，並可轉乘東京地下鐵日比谷線（H-14）。</li>
@@ -925,6 +985,8 @@
           <li>要從剪票口層搭電梯到地面，請往 <strong>A3 出口</strong>或 <strong>A6 出口</strong>的電梯（有行李時較方便）。注意 <strong>A2 出口是日比谷線側</strong>，不是淺草線的電梯出口。</li>
         </ul>
 
+        </div>
+        </div>
         <h3>現場照片：要看的指示牌</h3>
         <div class="photos">
           <figure class="ph">
@@ -1070,6 +1132,8 @@
 
 
         </div>
+        <div class="desk-pair desk-busphoto">
+        <div class="desk-sec desk-busphotos">
         <h3>巴士照片指引</h3>
         <div class="photos">
           <figure class="ph">
@@ -1083,6 +1147,8 @@
         </div>
         <p class="muted">照片說明：第二航廈<strong>利木津巴士乘車處</strong>和 <strong>TYO-NRT 6 號乘車處</strong>沒有附照片，請依現場指示牌前往。上面兩張分別是第二航廈抵達大廳的巴士售票指示，以及 TCAT 的外觀。</p>
 
+        </div>
+        <div class="desk-sec desk-skyliner">
         <h3>現場購買 Skyliner 的方式（成田機場第二航廈）</h3>
         <ul class="notes">
           <li><strong>Skyliner 全車指定席</strong>，搭乘需要「乗車券」＋「ライナー券」（座位指定券）。京成說明，沒有ライナー券就上車的話，ライナー料金會加收大人 300 円。</li>
@@ -1101,6 +1167,8 @@
           <li>京成 12/23 的公告表示，受押上線事故影響，Skyliner 可能誤點或有部分班次停駛，購票時可向櫃台確認當日班次。</li>
         </ul>
 
+        </div>
+        </div>
         <h3>搭巴士到飯店大概要多久？</h3>
         <p class="lead">以 12/28 12:35 落地、約 <strong>13:10～13:35</strong> 可以開始移動來估算，時間都是日本時間。</p>
         <ul class="notes">
