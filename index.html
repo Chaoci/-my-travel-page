@@ -669,6 +669,107 @@
     .guide-switch-btn.secondary { background: transparent; color: var(--muted); border-color: rgba(255,255,255,0.2); }
     .guide-back { margin: 0 0 6px; }
     .guide-panel .photos img { background: #fff; }
+
+    /* ===== RWD：平板與電腦版（手機 ≤767px 維持原樣） ===== */
+    .opt-grid, .opt { display: contents; }
+
+    @media (min-width: 768px) {
+      body { padding-left: 28px; padding-right: 28px; }
+      .wrap { width: min(100%, 60rem); }
+
+      header.hero { padding: 20px 0 30px; }
+      h1 { font-size: 2.9rem; }
+
+      nav.days {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        flex-wrap: nowrap;
+        gap: 10px;
+        margin: 0 0 26px;
+        padding: 10px 0 12px;
+        background: linear-gradient(to bottom, rgba(7, 9, 15, 0.94) 70%, rgba(7, 9, 15, 0));
+        backdrop-filter: blur(8px);
+      }
+      nav.days a { flex: 1 1 0; min-width: 0; padding: 9px 10px 8px; }
+      nav.days a strong { font-size: 1rem; }
+      .day, .guide { scroll-margin-top: 112px; }
+
+      .guide { padding: 28px 32px 26px; }
+      .guide h2 { font-size: 1.5rem; }
+      .guide h3 { font-size: 1.08rem; }
+      .guide-switch { max-width: 34rem; }
+      .guide .lead, .guide p, .callout { max-width: 52rem; }
+
+      .day { padding: 28px 32px 16px; }
+      .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+      /* 備案交通方式：平板兩欄卡片 */
+      .opt-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 22px;
+      }
+      .opt {
+        display: block;
+        min-width: 0;
+        padding: 4px 18px 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .opt h3 { margin-top: 14px; }
+    }
+
+    @media (min-width: 1100px) {
+      .wrap { width: min(100%, 76rem); }
+      header.hero { padding: 28px 0 34px; }
+      h1 { font-size: 3.2rem; }
+
+      /* 每日行程：電腦兩欄 */
+      main {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        align-items: start;
+      }
+      main > .guide { grid-column: 1 / -1; }
+      /* 回程指南放在 Day 5 旁邊 */
+      main > #ret-guide { grid-column: auto; }
+      #ret-guide .guide-switch { max-width: none; }
+      /* 回程備案內容較多，切到備案時改為整列寬，三張卡片並排 */
+      main > #ret-guide:has(#rpanel-alt:not([hidden])) { grid-column: 1 / -1; }
+      main > .day { margin-bottom: 0; }
+
+      .guide { padding: 32px 40px 30px; }
+      .photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+      /* 備案交通方式：電腦三欄卡片 */
+      .opt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* 「替代方式比較」清單：電腦版兩欄，避免一行太長 */
+    @media (min-width: 1100px) {
+      #gpanel-alt > ul.notes:first-of-type {
+        columns: 2;
+        column-gap: 36px;
+      }
+      #gpanel-alt > ul.notes:first-of-type > li {
+        break-inside: avoid;
+        margin-bottom: 8px;
+      }
+    }
+
+    @media (min-width: 1400px) {
+      .wrap { width: min(100%, 80rem); }
+    }
+
+    @media print {
+      main { display: block; }
+      .opt-grid, .opt { display: contents; }
+      nav.days { position: static; }
+    }
   </style>
 </head>
 <body>
@@ -905,56 +1006,70 @@
         </ul>
         <p class="muted">地鐵加價「約 180 円」為路線搜尋結果（東京站→人形町、上野→人形町皆約 180 円）。以上為各段單程票價，實際金額以現場為準。</p>
 
-        <h3>① 利木津巴士 → TCAT（推薦）</h3>
-        <ul class="notes">
-          <li>第二航廈上車，直達 <strong>TCAT（東京シティエアターミナル）</strong>，下車後<strong>步行約 10 分鐘</strong>到人形町。TCAT 官網標示：從 TCAT 到人形町站，日比谷線側約 7 分鐘、淺草線側約 8 分鐘。</li>
-          <li><a class="guide-jump" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%9D%B1%E4%BA%AC%E3%82%B7%E3%83%86%E3%82%A3%E3%82%A8%E3%82%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;destination=VIA%20INN%20PRIME%20%E6%97%A5%E6%9C%AC%E6%A9%8B%E4%BA%BA%E5%BD%A2%E7%94%BA&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">地圖路線：TCAT → 飯店 VIA INN PRIME 日本橋人形町（步行）</a></li>
-          <li>大人單程 <strong>3,100 円</strong>。可先在網路上預約，或當天在機場的售票櫃台、自動售票機購買指定時間的車票。</li>
-          <li>行李交給司機放在巴士下方的行李艙，車上不用搬。</li>
-          <li><strong>12/28 第二航廈發車（往 TCAT）：</strong>13:30、13:50、14:10、14:20、14:30、14:50、15:00。</li>
-          <li>時刻表上第二航廈到 TCAT 約 <strong>70 分鐘</strong>（例如 13:30 發 → 14:40 到 TCAT）；TCAT 官網標示所要約 55 分鐘。實際會受路況影響。</li>
-          <li>不是每一班都會停東京站：上面列出的班次中，13:30、13:50、14:20、14:50、15:00 這幾班會繼續開到東京站八重洲北口。</li>
-        </ul>
+        <div class="opt-grid">
+          <div class="opt">
+          <h3>① 利木津巴士 → TCAT（推薦）</h3>
+          <ul class="notes">
+            <li>第二航廈上車，直達 <strong>TCAT（東京シティエアターミナル）</strong>，下車後<strong>步行約 10 分鐘</strong>到人形町。TCAT 官網標示：從 TCAT 到人形町站，日比谷線側約 7 分鐘、淺草線側約 8 分鐘。</li>
+            <li><a class="guide-jump" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%9D%B1%E4%BA%AC%E3%82%B7%E3%83%86%E3%82%A3%E3%82%A8%E3%82%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;destination=VIA%20INN%20PRIME%20%E6%97%A5%E6%9C%AC%E6%A9%8B%E4%BA%BA%E5%BD%A2%E7%94%BA&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">地圖路線：TCAT → 飯店 VIA INN PRIME 日本橋人形町（步行）</a></li>
+            <li>大人單程 <strong>3,100 円</strong>。可先在網路上預約，或當天在機場的售票櫃台、自動售票機購買指定時間的車票。</li>
+            <li>行李交給司機放在巴士下方的行李艙，車上不用搬。</li>
+            <li><strong>12/28 第二航廈發車（往 TCAT）：</strong>13:30、13:50、14:10、14:20、14:30、14:50、15:00。</li>
+            <li>時刻表上第二航廈到 TCAT 約 <strong>70 分鐘</strong>（例如 13:30 發 → 14:40 到 TCAT）；TCAT 官網標示所要約 55 分鐘。實際會受路況影響。</li>
+            <li>不是每一班都會停東京站：上面列出的班次中，13:30、13:50、14:20、14:50、15:00 這幾班會繼續開到東京站八重洲北口。</li>
+          </ul>
+          </div>
 
-        <h3>② 利木津巴士 → 東京站八重洲北口</h3>
-        <ul class="notes">
-          <li>同一條利木津路線，在<strong>東京站八重洲北口［鉄鋼ビル］</strong>下車，再搭地鐵到人形町。</li>
-          <li>大人單程 3,100 円＋地鐵約 180 円。</li>
-          <li>12/28 第二航廈發車：13:30、13:50、14:20、14:50、15:00；時刻表上到東京站約 90 分鐘（例如 13:30 發 → 15:00 到）。</li>
-        </ul>
+          <div class="opt">
+          <h3>② 利木津巴士 → 東京站八重洲北口</h3>
+          <ul class="notes">
+            <li>同一條利木津路線，在<strong>東京站八重洲北口［鉄鋼ビル］</strong>下車，再搭地鐵到人形町。</li>
+            <li>大人單程 3,100 円＋地鐵約 180 円。</li>
+            <li>12/28 第二航廈發車：13:30、13:50、14:20、14:50、15:00；時刻表上到東京站約 90 分鐘（例如 13:30 發 → 15:00 到）。</li>
+          </ul>
+          </div>
 
-        <h3>③ TYO-NRT 巴士 → 東京站（最省錢）</h3>
-        <ul class="notes">
-          <li>大人單程 <strong>1,500 円</strong>＋地鐵約 180 円。班次多，<strong>不可預約</strong>。</li>
-          <li>在第二航廈 1F 抵達大廳的售票櫃台購買<strong>指定時間</strong>的車票，再到乘車處。櫃台可用現金、交通系 IC 卡、信用卡。</li>
-          <li><strong>乘車處：</strong>第二航廈抵達樓層（1F），從北口2（N2）出口出去後右轉，在 <strong>6 號乘車處</strong>上車。</li>
-          <li>下車站是<strong>東京站日本橋口</strong>，再搭地鐵到人形町。</li>
-        </ul>
+          <div class="opt">
+          <h3>③ TYO-NRT 巴士 → 東京站（最省錢）</h3>
+          <ul class="notes">
+            <li>大人單程 <strong>1,500 円</strong>＋地鐵約 180 円。班次多，<strong>不可預約</strong>。</li>
+            <li>在第二航廈 1F 抵達大廳的售票櫃台購買<strong>指定時間</strong>的車票，再到乘車處。櫃台可用現金、交通系 IC 卡、信用卡。</li>
+            <li><strong>乘車處：</strong>第二航廈抵達樓層（1F），從北口2（N2）出口出去後右轉，在 <strong>6 號乘車處</strong>上車。</li>
+            <li>下車站是<strong>東京站日本橋口</strong>，再搭地鐵到人形町。</li>
+          </ul>
+          </div>
 
-        <h3>④ JR 成田特快 N'EX → 東京站</h3>
-        <ul class="notes">
-          <li>JR 路線，不受京成停駛影響。大人單程 <strong>3,140 円</strong>（含指定席特急料金），全車指定席。</li>
-          <li><strong>12/28 平日 空港第2ビル發 → 東京站到：</strong>13:17 → 14:15、13:48 → 14:45、14:23 → 15:15。</li>
-          <li>東京站下車後轉地鐵到人形町（約 180 円）。</li>
-        </ul>
+          <div class="opt">
+          <h3>④ JR 成田特快 N'EX → 東京站</h3>
+          <ul class="notes">
+            <li>JR 路線，不受京成停駛影響。大人單程 <strong>3,140 円</strong>（含指定席特急料金），全車指定席。</li>
+            <li><strong>12/28 平日 空港第2ビル發 → 東京站到：</strong>13:17 → 14:15、13:48 → 14:45、14:23 → 15:15。</li>
+            <li>東京站下車後轉地鐵到人形町（約 180 円）。</li>
+          </ul>
+          </div>
 
-        <h3>⑤ JR 快速 → 東京站</h3>
-        <ul class="notes">
-          <li>大人單程 <strong>IC 1,408 円／車票 1,410 円</strong>，另加地鐵。</li>
-          <li><strong>12/28 平日 空港第2ビル發：</strong>13:02、14:01、15:02（快速，往逗子方向）。13:02 發車的班次約 14:32 抵達東京站，約 1 小時 30 分。</li>
-          <li>一般通勤列車，沒有專用行李空間，人多時行李可能不好放。</li>
-        </ul>
+          <div class="opt">
+          <h3>⑤ JR 快速 → 東京站</h3>
+          <ul class="notes">
+            <li>大人單程 <strong>IC 1,408 円／車票 1,410 円</strong>，另加地鐵。</li>
+            <li><strong>12/28 平日 空港第2ビル發：</strong>13:02、14:01、15:02（快速，往逗子方向）。13:02 發車的班次約 14:32 抵達東京站，約 1 小時 30 分。</li>
+            <li>一般通勤列車，沒有專用行李空間，人多時行李可能不好放。</li>
+          </ul>
+          </div>
 
-        <h3>⑥ 京成 Skyliner → 京成上野 → 日比谷線</h3>
-        <ul class="notes">
-          <li>Skyliner 走京成本線到京成上野，<strong>不經過停駛的押上～青砥</strong>；到京成上野後轉日比谷線到人形町（約 180 円）。</li>
-          <li>大人單程 <strong>IC 2,567 円</strong>（車資 1,267＋ライナー券 1,300）／<strong>車票 2,580 円</strong>（車資 1,280＋ライナー券 1,300）。全車指定席。</li>
-          <li><strong>12/28 平日 空港第2ビル發：</strong>13:22、13:42、14:02。</li>
-          <li>京成 12/23 的公告表示，受事故影響 Skyliner 可能誤點或有部分班次停駛。</li>
-        </ul>
+          <div class="opt">
+          <h3>⑥ 京成 Skyliner → 京成上野 → 日比谷線</h3>
+          <ul class="notes">
+            <li>Skyliner 走京成本線到京成上野，<strong>不經過停駛的押上～青砥</strong>；到京成上野後轉日比谷線到人形町（約 180 円）。</li>
+            <li>大人單程 <strong>IC 2,567 円</strong>（車資 1,267＋ライナー券 1,300）／<strong>車票 2,580 円</strong>（車資 1,280＋ライナー券 1,300）。全車指定席。</li>
+            <li><strong>12/28 平日 空港第2ビル發：</strong>13:22、13:42、14:02。</li>
+            <li>京成 12/23 的公告表示，受事故影響 Skyliner 可能誤點或有部分班次停駛。</li>
+          </ul>
+          </div>
 
 
 
+        </div>
         <h3>巴士照片指引</h3>
         <div class="photos">
           <figure class="ph">
@@ -1320,30 +1435,38 @@
         <ul class="notes">
           <li>回程班機 <strong>20:10</strong>。</li>
         </ul>
-        <h3>① 利木津巴士（TCAT → 第二航廈）</h3>
-        <ul class="notes">
-          <li>約 15:30 從人形町出發，步行到 TCAT 搭 <strong>16:20</strong> 發車的班次，<strong>17:25</strong> 抵達第二航廈。</li>
-          <li><a class="guide-jump" href="https://www.google.com/maps/dir/?api=1&amp;origin=VIA%20INN%20PRIME%20%E6%97%A5%E6%9C%AC%E6%A9%8B%E4%BA%BA%E5%BD%A2%E7%94%BA&amp;destination=%E6%9D%B1%E4%BA%AC%E3%82%B7%E3%83%86%E3%82%A3%E3%82%A8%E3%82%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">地圖路線：飯店 VIA INN PRIME 日本橋人形町 → TCAT（步行）</a></li>
-          <li>其他班次：TCAT 15:20 發 → 第二航廈 16:25 到、TCAT 16:50 發 → 第二航廈 17:55 到。</li>
-          <li>大人單程 3,100 円，可預約。行李放巴士下方行李艙。</li>
-          <li>利木津回程時刻是 12/24 當天顯示的時刻表，1/1 是否相同請出發前再確認。</li>
-        </ul>
-        <h3>② TYO-NRT 巴士（東京站 → 第二航廈・最省錢）</h3>
-        <ul class="notes">
-          <li><strong>エアポートバス東京・成田（TYO-NRT）</strong>：從東京站開往成田機場，大人單程 <strong>1,500 円</strong>。</li>
-          <li><strong>從人形町到東京站：</strong>搭地鐵或短程電車到東京站（地鐵約 180 円），再到八重洲南口。</li>
-          <li><strong>乘車處：</strong>東京站<strong>八重洲南口</strong> JR高速巴士 <strong>7・8 號乘車處</strong>。</li>
-          <li><strong>車程：</strong>東京站到第二航廈時刻表上約 <strong>65 分鐘</strong>；平常約 10 分鐘一班。巴士會受路況影響，尖峰時段可能更久。</li>
-          <li><strong>座位與預約：</strong>不需預約、自由座，先到先坐，有座位。</li>
-          <li><strong>買票：</strong>上車前在 JR 高速巴士售票櫃台以現金或信用卡購買；也可以直接用交通系 IC 卡（Suica／PASMO）上車付款。</li>
-          <li><strong>行李：</strong>行李放在巴士下方行李艙，一般每人一件行李箱（長、寬、高三邊合計約 158 公分以內）。</li>
-          <li>東京站最後一班往成田約 <strong>19:30</strong> 發車。回程是 1/1 元旦，班次可能與平日不同，出發前請再確認當日時刻。</li>
-        </ul>
-        <h3>③ JR 成田特快 N'EX（東京站 → 第二航廈）</h3>
-        <ul class="notes">
-          <li>東京站 <strong>16:03</strong> 發 → 第二航廈 16:53 到；<strong>16:33</strong> 發 → 第二航廈 17:25 到。</li>
-          <li>從人形町到東京站可搭地鐵或短程電車（地鐵約 180 円）。</li>
-        </ul>
+        <div class="opt-grid">
+          <div class="opt">
+          <h3>① 利木津巴士（TCAT → 第二航廈）</h3>
+          <ul class="notes">
+            <li>約 15:30 從人形町出發，步行到 TCAT 搭 <strong>16:20</strong> 發車的班次，<strong>17:25</strong> 抵達第二航廈。</li>
+            <li><a class="guide-jump" href="https://www.google.com/maps/dir/?api=1&amp;origin=VIA%20INN%20PRIME%20%E6%97%A5%E6%9C%AC%E6%A9%8B%E4%BA%BA%E5%BD%A2%E7%94%BA&amp;destination=%E6%9D%B1%E4%BA%AC%E3%82%B7%E3%83%86%E3%82%A3%E3%82%A8%E3%82%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">地圖路線：飯店 VIA INN PRIME 日本橋人形町 → TCAT（步行）</a></li>
+            <li>其他班次：TCAT 15:20 發 → 第二航廈 16:25 到、TCAT 16:50 發 → 第二航廈 17:55 到。</li>
+            <li>大人單程 3,100 円，可預約。行李放巴士下方行李艙。</li>
+            <li>利木津回程時刻是 12/24 當天顯示的時刻表，1/1 是否相同請出發前再確認。</li>
+          </ul>
+          </div>
+          <div class="opt">
+          <h3>② TYO-NRT 巴士（東京站 → 第二航廈・最省錢）</h3>
+          <ul class="notes">
+            <li><strong>エアポートバス東京・成田（TYO-NRT）</strong>：從東京站開往成田機場，大人單程 <strong>1,500 円</strong>。</li>
+            <li><strong>從人形町到東京站：</strong>搭地鐵或短程電車到東京站（地鐵約 180 円），再到八重洲南口。</li>
+            <li><strong>乘車處：</strong>東京站<strong>八重洲南口</strong> JR高速巴士 <strong>7・8 號乘車處</strong>。</li>
+            <li><strong>車程：</strong>東京站到第二航廈時刻表上約 <strong>65 分鐘</strong>；平常約 10 分鐘一班。巴士會受路況影響，尖峰時段可能更久。</li>
+            <li><strong>座位與預約：</strong>不需預約、自由座，先到先坐，有座位。</li>
+            <li><strong>買票：</strong>上車前在 JR 高速巴士售票櫃台以現金或信用卡購買；也可以直接用交通系 IC 卡（Suica／PASMO）上車付款。</li>
+            <li><strong>行李：</strong>行李放在巴士下方行李艙，一般每人一件行李箱（長、寬、高三邊合計約 158 公分以內）。</li>
+            <li>東京站最後一班往成田約 <strong>19:30</strong> 發車。回程是 1/1 元旦，班次可能與平日不同，出發前請再確認當日時刻。</li>
+          </ul>
+          </div>
+          <div class="opt">
+          <h3>③ JR 成田特快 N'EX（東京站 → 第二航廈）</h3>
+          <ul class="notes">
+            <li>東京站 <strong>16:03</strong> 發 → 第二航廈 16:53 到；<strong>16:33</strong> 發 → 第二航廈 17:25 到。</li>
+            <li>從人形町到東京站可搭地鐵或短程電車（地鐵約 180 円）。</li>
+          </ul>
+          </div>
+        </div>
         </div>
       </section>
     </main>
